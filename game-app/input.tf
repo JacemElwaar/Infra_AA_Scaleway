@@ -44,6 +44,16 @@ variable "db_password" {
   sensitive   = true
 }
 
+variable "redis_host" {
+  type        = string
+  description = "The Redis host."
+}
+
+variable "redis_port" {
+  type        = number
+  description = "The Redis port."
+}
+
 variable "container_tags" {
   type        = map(string)
   description = "A map of service names to their container tags."

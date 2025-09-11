@@ -1,9 +1,13 @@
 data "hcp_vault_secrets_app" "scaleway_creds" {
-  app_name = "scaleway-prod"
+  app_name = var.vault_app_name_scaleway_creds
 }
 
 data "hcp_vault_secrets_app" "game_secrets" {
-  app_name = "archibelle-game-prod"
+  app_name = var.vault_app_name_game_secrets
+}
+
+data "hcp_vault_secrets_app" "github_secrets" {
+  app_name = var.vault_app_name_github_secrets
 }
 
 data "scaleway_k8s_cluster" "main" {

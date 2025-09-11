@@ -1,0 +1,53 @@
+name: Deploy Infrastructure
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.5.0 # Or your desired version
+
+      - name: Terraform Init
+        id: init
+        run: terraform init
+        env:
+          HCP_CLIENT_ID: ${{ secrets.HCP_CLIENT_ID }}
+          HCP_CLIENT_SECRET: ${{ secrets.HCP_CLIENT_SECRET }}
+          HCP_PROJECT_ID: ${{ secrets.HCP_PROJECT_ID }}
+
+      - name: Terraform Plan
+        id: plan
+        run: terraform plan -no-color
+        env:
+          HCP_CLIENT_ID: ${{ secrets.HCP_CLIENT_ID }}
+          HCP_CLIENT_SECRET: ${{ secrets.HCP_CLIENT_SECRET }}
+          HCP_PROJECT_ID: ${{ secrets.HCP_PROJECT_ID }}
+          TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_PROJECT_ID }}
+          TF_VAR_SCW_K8S_CLUSTER_ID: ${{ secrets.SCW_K8S_CLUSTER_ID }}
+          TF_VAR_SCW_K8S_CLUSTER_REGION: ${{ secrets.SCW_K8S_CLUSTER_REGION }}
+          TF_VAR_SCW_RDB_INSTANCE_ID: ${{ secrets.SCW_RDB_INSTANCE_ID }}
+          TF_VAR_SCW_CONTAINER_REGISTRY_ID: ${{ secrets.SCW_CONTAINER_REGISTRY_ID }}
+
+      - name: Terraform Apply
+        id: apply
+        run: terraform apply -auto-approve
+        env:
+          HCP_CLIENT_ID: ${{ secrets.HCP_CLIENT_ID }}
+          HCP_CLIENT_SECRET: ${{ secrets.HCP_CLIENT_SECRET }}
+          HCP_PROJECT_ID: ${{ secrets.HCP_PROJECT_ID }}
+          TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_PROJECT_ID }}
+          TF_VAR_SCW_K8S_CLUSTER_ID: ${{ secrets.SCW_K8S_CLUSTER_ID }}
+          TF_VAR_SCW_K8S_CLUSTER_REGION: ${{ secrets.SCW_K8S_CLUSTER_REGION }}
+          TF_VAR_SCW_RDB_INSTANCE_ID: ${{ secrets.SCW_RDB_INSTANCE_ID }}
+          TF_VAR_SCW_CONTAINER_REGISTRY_ID: ${{ secrets.SCW_CONTAINER_REGISTRY_ID }}

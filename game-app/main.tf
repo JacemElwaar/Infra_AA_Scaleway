@@ -34,14 +34,38 @@ resource "kubernetes_deployment" "backend" {
             container_port = 8000
           }
 
-          env = [
-            { name = "DB_HOST", value = var.db_host },
-            { name = "DB_PORT", value = var.db_port },
-            { name = "DB_NAME", value = var.db_name },
-            { name = "DB_USER", value = var.db_user },
-            { name = "DB_PASSWORD", value = var.db_password },
-            { name = "DJANGO_SETTINGS_MODULE", value = "archibelle_backend.settings" } # Assuming this is your settings module
-          ]
+          env {
+            name  = "DB_HOST"
+            value = var.db_host
+          }
+          env {
+            name  = "DB_PORT"
+            value = var.db_port
+          }
+          env {
+            name  = "DB_NAME"
+            value = var.db_name
+          }
+          env {
+            name  = "DB_USER"
+            value = var.db_user
+          }
+          env {
+            name  = "DB_PASSWORD"
+            value = var.db_password
+          }
+          env {
+            name  = "DJANGO_SETTINGS_MODULE"
+            value = "archibelle_backend.settings" # Assuming this is your settings module
+          }
+          env {
+            name  = "REDIS_HOST"
+            value = var.redis_host
+          }
+          env {
+            name  = "REDIS_PORT"
+            value = var.redis_port
+          }
         }
       }
     }
